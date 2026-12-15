@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/soot-binding-ui-sheets",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Stock planner by Soot Binding UI",
+  "exports": "./sheets.js",
+  "files": [
+    "sheets.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/soot-binding-ui.git"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

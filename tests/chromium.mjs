@@ -35,9 +35,24 @@ try{
  await sheet.selectOption('2');await face.press('ArrowDown');
  assert.match(await sig.getByRole('status').textContent(),/sheet 2, inside, pages 4 and 17/);
  if(proof)await p.screenshot({path:join(proof,'signature-preview.png'),fullPage:true});
- const scales=await sig.evaluate(e=>{
-  const s=e.shadowRoot;s.getElementById('fold').click();const l=s.querySelector('.leaf'),anim=l.getAnimations()[0];anim.pause();
-  const samples=[0,122,333,483,680].map(t=>{anim.currentTime=t;return new DOMMatrix(getComputedStyle(l).transform).a});anim.currentTime=333;return samples;
+ const scales=await sig.evaluate(async e=>{
+  const s=e.shadowRoot,leaf=s.querySelector('.leaf');
+  s.getElementById('fold').click();
+  // An unsettled preview transition can coexist with the CSS fold animation.
+  // Seek the named CSS animation, not the first animation in composite order.
+  const fold=leaf.getAnimations().find(animation=>animation.animationName==='fold');
+  if(!fold)throw new Error('Named fold animation is missing after commit');
+  for(const preview of leaf.getAnimations()){
+   if(preview.transitionProperty==='transform')preview.cancel();
+  }
+  fold.pause();
+  await fold.ready;
+  const samples=[0,122,333,483,680].map(t=>{
+   fold.currentTime=t;
+   return new DOMMatrix(getComputedStyle(leaf).transform).a;
+  });
+  fold.currentTime=333;
+  return samples;
  });
  assert.ok(scales[0]>.9&&scales[1]<.93&&scales[2]<.15&&scales[3]>1.01&&Math.abs(scales[4]-1)<.002,JSON.stringify(scales));
  assert.deepEqual(await p.evaluate(()=>folds),[{pages:20,sheet:2,face:'inside',outside:[18,3],inside:[4,17]}]);

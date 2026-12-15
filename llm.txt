@@ -1,0 +1,7 @@
+# Soot Binding UI
+> Three original browser-native bookbinding controls.
+- [API](docs/API.md)
+- [Architecture](docs/ARCHITECTURE.md)
+- [Verification](docs/VERIFICATION.md)
+- [Accessibility](ACCESSIBILITY.md)
+- [MIT](LICENSE)

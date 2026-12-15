@@ -1,0 +1,43 @@
+{
+  "name": "@brajesh31-dev/soot-binding-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "author": "Brajesh Kumar",
+  "description": "Original browser-native studio controls for imposed signatures and paper estimation.",
+  "exports": {
+    ".": "./soot-binding-ui.js",
+    "./signature": "./signature/signature.js",
+    "./spine": "./spine/spine.js",
+    "./sheets": "./sheets/sheets.js"
+  },
+  "files": [
+    "soot-binding-ui.js",
+    "signature/signature.js",
+    "spine/spine.js",
+    "sheets/sheets.js",
+    "LICENSE",
+    "NOTICE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test tests/package.test.mjs",
+    "test:browser": "node tests/chromium.mjs",
+    "build": "node tools/build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/soot-binding-ui.git"
+  },
+  "homepage": "https://brajesh31-dev.github.io/soot-binding-ui/",
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "playwright": "1.66.0"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}

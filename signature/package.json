@@ -1,0 +1,22 @@
+{
+  "name": "@brajesh31-dev/soot-binding-ui-signature",
+  "version": "1.0.0",
+  "type": "module",
+  "author": "Brajesh Kumar",
+  "license": "MIT",
+  "description": "Signature proof by Soot Binding UI",
+  "exports": "./signature.js",
+  "files": [
+    "signature.js",
+    "LICENSE",
+    "README.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/brajesh31-dev/soot-binding-ui.git"
+  },
+  "sideEffects": true,
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  }
+}
